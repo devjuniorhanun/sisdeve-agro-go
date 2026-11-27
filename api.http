@@ -1,0 +1,30 @@
+# Endereço padrão do servidor local.
+@baseUrl = http://127.0.0.1:8080
+
+# Consulta a saúde da API: 200.
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+
+# Método não permitido: 405 e cabeçalho Allow.
+POST {{baseUrl}}/health
+Accept: application/json
+
+###
+
+# Caminho sem rota cadastrada: 404.
+GET {{baseUrl}}/
+Accept: application/json
+
+###
+
+# Consulta a disponibilidade do banco: 200 ou 503.
+GET {{baseUrl}}/ready
+Accept: application/json
+
+###
+
+# Método não permitido para prontidão: 405.
+POST {{baseUrl}}/ready
+Accept: application/json
